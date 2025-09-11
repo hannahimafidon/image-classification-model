@@ -1,4 +1,4 @@
-# cnn_image_classification
+# mnist_cnn_image_classification
 
 This repository contains the code and generated outputs for a convolutional neural network (CNN) model designed for image classification.
 
