@@ -1,6 +1,7 @@
 import numpy as np
 import tensorflow as tf
 import visualkeras
+import seaborn as sns
 from tensorflow import keras
 from tensorflow.keras.datasets import mnist # type: ignore
 from tensorflow.keras.models import Sequential # type: ignore
@@ -8,6 +9,7 @@ from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense # type:
 from tensorflow.keras.utils import to_categorical # type: ignore
 from tensorflow.keras.utils import plot_model  # type: ignore
 import matplotlib.pyplot as plt
+from sklearn.metrics import confusion_matrix
 
 # Load MNIST dataset
 (x_train, y_train), (x_test, y_test) = mnist.load_data()
@@ -53,7 +55,6 @@ print("\nPlotting the model structure...")
 visualkeras.layered_view(model, to_file='model_structure_with_legend.png', legend=True)
 visualkeras.layered_view(model, legend=True).show()
 
-
 # Compile the model
 model.compile(optimizer='adam',
               loss='sparse_categorical_crossentropy',
@@ -80,8 +81,7 @@ plt.xlabel('Epoch')
 plt.ylabel('Loss')
 plt.legend()
 plt.grid(True)
-plt.show()
-
+plt.savefig('training_validation_loss.png')
 
 # Plot 20 random images and their predictions
 print("\nPlotting 20 random images and their predictions...")
@@ -110,3 +110,25 @@ for i, index in enumerate(random_indices):
 
 plt.tight_layout()
 plt.show()
+
+
+# --- Code for Confusion Matrix ---
+print("\nGenerating confusion matrix...")
+# Get the model's predictions on the test data
+y_pred_probs = model.predict(x_test, verbose=0)
+# Convert predictions from probabilities to class labels
+y_pred_classes = np.argmax(y_pred_probs, axis=1)
+
+# Generate the confusion matrix
+conf_matrix = confusion_matrix(y_test, y_pred_classes)
+
+# Plot the confusion matrix
+plt.figure(figsize=(10, 8))
+sns.heatmap(conf_matrix, annot=True, fmt='d', cmap='Blues', cbar=False,
+            xticklabels=np.arange(10), yticklabels=np.arange(10))
+plt.title('Confusion Matrix')
+plt.xlabel('Predicted Label')
+plt.ylabel('True Label')
+plt.savefig('confusion_matrix.png')
+plt.close()
+print("Confusion matrix saved to confusion_matrix.png")
