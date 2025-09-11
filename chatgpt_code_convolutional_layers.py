@@ -52,8 +52,12 @@ model.summary()
 
 # Visualize the model architecture
 print("\nPlotting the model structure...")
-visualkeras.layered_view(model, to_file='model_structure_with_legend.png', legend=True)
-visualkeras.layered_view(model, legend=True).show()
+try:
+    visualkeras.layered_view(model, to_file='model_structure_with_legend.png', legend=True)
+    print("Model structure saved to model_structure_with_legend.png")
+except ImportError:
+    print("Visualkeras or its dependencies (Graphviz) not found. Skipping model visualization.")
+    print("Please install Graphviz and ensure it's in your system's PATH.")
 
 # Compile the model
 model.compile(optimizer='adam',
@@ -85,31 +89,36 @@ plt.savefig('training_validation_loss.png')
 
 # Plot 20 random images and their predictions
 print("\nPlotting 20 random images and their predictions...")
-# Get 20 random indices from the training set
-random_indices = np.random.choice(len(x_train), 20, replace=False)
+try: 
+    # Get 20 random indices from the training set
+    random_indices = np.random.choice(len(x_train), 20, replace=False)
 
-plt.figure(figsize=(15, 8))
-for i, index in enumerate(random_indices):
-    # Get the image and its true label
-    image = x_train[index]
-    true_label = y_train[index]
+    plt.figure(figsize=(15, 8))
+    for i, index in enumerate(random_indices):
+        # Get the image and its true label
+        image = x_train[index]
+        true_label = y_train[index]
 
-    # Make a prediction
-    # model.predict() expects a batch of images, so we add a new dimension
-    prediction_array = model.predict(image[tf.newaxis, ...], verbose=0)
-    predicted_label = np.argmax(prediction_array)
+        # Make a prediction
+        # model.predict() expects a batch of images, so we add a new dimension
+        prediction_array = model.predict(image[tf.newaxis, ...], verbose=0)
+        predicted_label = np.argmax(prediction_array)
 
-    # Determine the color based on the prediction
-    color = "green" if predicted_label == true_label else "red"
+        # Determine the color based on the prediction
+        color = "green" if predicted_label == true_label else "red"
 
-    # Create the subplot and plot the image
-    ax = plt.subplot(4, 5, i + 1)
-    ax.imshow(image.squeeze(), cmap='gray')
-    ax.set_title(f"True: {true_label}\nPred: {predicted_label}", color=color)
-    ax.axis("off")
+        # Create the subplot and plot the image
+        ax = plt.subplot(4, 5, i + 1)
+        ax.imshow(image.squeeze(), cmap='gray')
+        ax.set_title(f"True: {true_label}\nPred: {predicted_label}", color=color)
+        ax.axis("off")
 
-plt.tight_layout()
-plt.show()
+    plt.tight_layout()
+    plt.savefig('random_image_predictions.png')
+    print("Random image predictions saved to random_image_predictions.png")
+except Exception as e:
+    print(f"An error occurred while plotting images: {e}")
+    print("Skipping image plotting.")
 
 
 # --- Code for Confusion Matrix ---
