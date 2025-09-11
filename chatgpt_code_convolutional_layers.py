@@ -38,7 +38,7 @@ model = Sequential([
 
     # Fully connected dense layers for classification
     # This acts as the classification head after feature extraction by CNN
-    Dense(64, activation='relu'),
+    Dense(32, activation='relu'),
     # Output layer with 10 classes (digits 0-9)
     Dense(10, activation='softmax')
 ])
