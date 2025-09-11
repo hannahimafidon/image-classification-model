@@ -1,10 +1,11 @@
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
-from tensorflow.keras.datasets import mnist
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
-from tensorflow.keras.utils import to_categorical
+from tensorflow.keras.datasets import mnist # type: ignore
+from tensorflow.keras.models import Sequential # type: ignore
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense # type: ignore
+from tensorflow.keras.utils import to_categorical # type: ignore
+from tensorflow.keras.utils import plot_model  # type: ignore
 import matplotlib.pyplot as plt
 
 # Load MNIST dataset
@@ -102,3 +103,21 @@ for i, index in enumerate(random_indices):
 
 plt.tight_layout()
 plt.show()
+
+# Plot the model structure and save it to a file
+# to_file: Specifies the filename to save the plot to.
+# show_shapes: Shows the output shape of each layer.
+# show_layer_names: Shows the name of each layer.
+print("\nPlotting the model structure...")
+plot_model(model, to_file='model_structure.png', show_shapes=True, show_layer_names=True)
+
+# You can now find a file named "model_structure.png" in your current directory.
+
+# You can also display the image directly in a Jupyter Notebook or a script
+# that supports image display.
+try:
+    from IPython.display import Image
+    Image(filename='model_structure.png') 
+except ImportError:
+    print("IPython not found. Skipping image display.")
+
